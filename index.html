@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaytoun 𓫒 The Unspoken Truth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* CSS STYLES EMBEDDED */
+        :root {
+            --pal-red: #EE2A35;
+            --pal-green: #009639;
+            --pal-black: #000000;
+            --pal-white: #FFFFFF;
+            --background-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjA1IiBzdHJva2Utd2lkdGg9IjEiPjxwYXRoIGQ9Ik0wIDUwIEwxMDAgNTAgTTUwIDAgTDUwIDEwMCIvPjxwYXRoIGQ9Ik0wIDAgTDEwMCAxMDAgTTAgMTAwIEwxMDAgMCIvPjwvZz48L3N2Zz4=');
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: var(--pal-black);
+            color: var(--pal-white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--pal-white);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--pal-green);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem; /* Adjusted gap */
+        }
+
+        nav ul li a {
+            color: var(--pal-white);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--pal-red);
+        }
+
+        .section {
+            padding: 6rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--pal-black);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section */
+        #roots {
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1594917410491-7f91a5c6c642?q=80&w=2940&auto=format&fit=crop') center/cover no-repeat;
+            color: var(--pal-white);
+        }
+        #roots h1 { font-size: 4rem; margin-bottom: 1rem; }
+        #roots blockquote { font-size: 1.5rem; max-width: 800px; margin-top: 2rem; border-left: 4px solid var(--pal-red); padding-left: 2rem; }
+        #roots cite { display: block; margin-top: 1rem; font-weight: 700; }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pal-red);
+            margin: 0 0 0.5rem 0;
+        }
+        .card-text {
+            font-size: 1rem;
+            color: #495057;
+        }
+        .card-icon {
+            font-size: 2rem;
+            color: var(--pal-green);
+            margin-right: 1rem;
+        }
+
+        /* Timeline Section */
+        #history .timeline {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+            max-width: 800px;
+            position: relative;
+        }
+        #history .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 4px;
+            background: var(--pal-green);
+            border-radius: 2px;
+        }
+        #history .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 60px;
+        }
+        #history .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 44px;
+            height: 44px;
+            background: var(--pal-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 4px solid var(--background-color);
+            font-size: 1.2rem;
+        }
+        #history .timeline-content h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.8rem;
+            color: var(--pal-black);
+        }
+
+        /* Testimonies Section */
+        #testimonies {
+            background-color: #e9ecef;
+        }
+
+
+        /* Land Section */
+        #land .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+        #map-container {
+            flex: 2;
+            min-width: 300px;
+            text-align: center;
+        }
+        #map-container img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        #cities-list {
+            flex: 1;
+            min-width: 280px;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        #cities-list h3 { margin-top: 0; font-size: 1.8rem; color: var(--pal-red); border-bottom: 2px solid var(--pal-green); padding-bottom: 0.5rem; }
+        #cities-list ul { list-style: none; padding: 0; }
+        #cities-list li {
+            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+        #cities-list li i {
+            color: var(--pal-green);
+            margin-right: 10px;
+        }
+
+        /* Chatbot Section */
+        #chatbot-section {
+            background: var(--pal-black);
+            color: var(--pal-white);
+        }
+        #chatbot-section .section-title { color: var(--pal-white); }
+        #chatbot-section .section-subtitle { color: #ced4da; }
+        #chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 70vh;
+            background-color: var(--pal-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        #chat-header {
+            background-color: var(--pal-red);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        #chat-header h1 { margin: 0; font-size: 1.5em; }
+
+        #chat-box {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #f4f4f4;
+        }
+
+        .message { max-width: 85%; padding: 12px 18px; border-radius: 20px; line-height: 1.5; word-wrap: break-word; }
+        .user-message { background-color: var(--pal-green); color: white; align-self: flex-end; border-bottom-right-radius: 5px; }
+        .bot-message { background-color: var(--card-bg); color: var(--text-color); align-self: flex-start; border-bottom-left-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .bot-message strong { color: var(--pal-red); }
+
+        #input-container {
+            border-top: 1px solid #ddd;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+
+        #chat-form { display: flex; gap: 10px; }
+        #user-input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 1em;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        #user-input:focus { border-color: var(--pal-green); }
+
+        #chat-form button {
+            background-color: var(--pal-red);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #chat-form button:hover { background-color: #c01a23; }
+
+        .typing-indicator { align-self: flex-start; color: #65676b; font-style: italic; }
+
+        /* Footer */
+        footer {
+            background: var(--pal-black);
+            color: #ced4da;
+            text-align: center;
+            padding: 2rem;
+        }
+        footer p { margin: 0; }
+        footer .proverb {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo"><i class="fa-solid fa-tree"></i> Zaytoun</a>
+            <ul>
+                <li><a href="#roots">Our Roots</a></li>
+                <li><a href="#heritage">Heritage</a></li>
+                <li><a href="#food">Flavors</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#testimonies">Testimonies</a></li>
+                <li><a href="#solidarity">Solidarity</a></li>
+                <li><a href="#land">The Land</a></li>
+                <li><a href="#chatbot-section">Ask Zaytoun</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="roots">
+            <h1>صامدون كشجر الزيتون</h1>
+            <h2>Steadfast as the Olive Trees</h2>
+            <blockquote>"We will remain here as long as the thyme and the olive remain. We will remain here, we will sing our songs, we will fill the streets of Jerusalem with our youth, and we will baptize our children in the waters of the Jordan."
+                <cite>– Tawfiq Zayyad, Palestinian Poet</cite>
+            </blockquote>
+        </section>
+
+        <section id="heritage" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Heritage | تراثنا</h2>
+                <p class="section-subtitle">A culture woven with threads of resilience, history, and an unbreakable spirit.</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="tatriz.png" alt="Tatreez">
+                        <div class="card-content">
+                            <h3 class="card-title"><i class="fa-solid fa-person-dress card-icon"></i>Tatreez (Embroidery)</h3>
+                            <p class="card-text">A centuries-old art form where each stitch, pattern, and color tells a story of a specific village, a family's history, and the Palestinian identity.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="dabka.jpeg">
+                        <div class="card-content">
+                             <h3 class="card-title"><i class="fa-solid fa-people-group card-icon"></i>Dabke (Dance)</h3>
+                            <p class="card-text">A vibrant, collective folk dance of stomps, jumps, and synchronized movements, symbolizing community unity, strength, and love for the land.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="olive oil.png">
+                        <div class="card-content">
+                            <h3 class="card-title"><i class="fa-solid fa-hand-sparkles card-icon"></i>Olive Wood Carving</h3>
+                            <p class="card-text">A sacred craft dating back to the 4th century in Bethlehem, turning clippings from ancient olive trees into beautiful works of art and symbols of peace.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="food" class="section">
+            <div class="container">
+                 <h2 class="section-title">Our Flavors | مطبخنا</h2>
+                <p class="section-subtitle">A cuisine rich with the taste of the land, shared with generosity.</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="knafeh.jpg">
+                        <div class="card-content">
+                             <h3 class="card-title">Knafeh</h3>
+                            <p class="card-text">The iconic dessert of Nablus, made with sweet cheese, shredded phyllo dough, soaked in syrup and topped with pistachios.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                         <img src="maklouba.jpg">
+                        <div class="card-content">
+                             <h3 class="card-title">Maqluba</h3>
+                            <p class="card-text">Meaning "upside-down," this is a pot of spiced rice, meat, and fried vegetables, famously flipped onto a platter before serving.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="msakhen.jpg">
+                        <div class="card-content">
+                             <h3 class="card-title">Musakhan</h3>
+                            <p class="card-text">A quintessential dish of Taboon bread topped with sumac-spiced chicken, onions, and pine nuts, drenched in olive oil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="history" class="section">
+            <div class="container">
+                <h2 class="section-title">A History of Dispossession | تاريخنا</h2>
+                <p class="section-subtitle">A brief timeline of the Palestinian experience with settler-colonialism.</p>
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-dot"><i class="fa-solid fa-scroll"></i></div>
+                        <div class="timeline-content">
+                            <h3>1917: The Balfour Declaration</h3>
+                            <p>The British Empire promises the establishment of a "national home for the Jewish people" in Palestine, disregarding the rights and existence of the indigenous Arab majority.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"><i class="fa-solid fa-key"></i></div>
+                        <div class="timeline-content">
+                            <h3>1948: The Nakba (The Catastrophe)</h3>
+                            <p>Zionist militias, executing Plan Dalet, systematically expel over 750,000 Palestinians from their homes and depopulate and destroy over 500 villages to establish the state of Israel.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"><i class="fa-solid fa-ban"></i></div>
+                        <div class="timeline-content">
+                            <h3>1967: The Naksa (The Setback)</h3>
+                            <p>Israel occupies the West Bank, Gaza Strip, East Jerusalem, and the Golan Heights, beginning a brutal military occupation that continues to this day, characterized by illegal settlements and oppression.</p>
+                        </div>
+                    </li>
+                     <li class="timeline-item">
+                        <div class="timeline-dot"><i class="fa-solid fa-hand-fist"></i></div>
+                        <div class="timeline-content">
+                            <h3>1987-1993: The First Intifada</h3>
+                            <p>A popular Palestinian uprising against the Israeli occupation, characterized by widespread civil disobedience, protests, and resistance. It demonstrated the unbreakable will of the people for freedom.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-dot"><i class="fa-solid fa-bomb"></i></div>
+                        <div class="timeline-content">
+                            <h3>2023-Present: Genocide in Gaza</h3>
+                            <p>Following the events of October 7th, Israel unleashes an unprecedented and genocidal bombing campaign on the besieged Gaza Strip, killing tens of thousands of civilians, destroying infrastructure, and weaponizing starvation in an act of collective punishment condemned by the world.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="testimonies" class="section">
+            <div class="container">
+                <h2 class="section-title">Through Our Eyes | من خلال عيوننا</h2>
+                <p class="section-subtitle">The unfiltered reality of life under occupation and apartheid. These are not just images; they are evidence.</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="build.jpg">
+                        <div class="card-content">
+                            <h3 class="card-title">Systematic Destruction</h3>
+                            <p class="card-text">The deliberate targeting of homes, schools, hospitals, and mosques. This is not war; it is the erasure of a people's existence, one building at a time.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="hunger.jpeg">
+                        <div class="card-content">
+                            <h3 class="card-title">Engineered Starvation</h3>
+                            <p class="card-text">The criminal blockade of food, water, and medicine is a weapon of war. Famine is not a natural disaster; it is a policy of collective punishment against 2.3 million people.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="sumud.jpeg">
+                        <div class="card-content">
+                            <h3 class="card-title">Sumud (صمود) - Steadfastness</h3>
+                            <p class="card-text">Despite generations of ethnic cleansing and terror, the Palestinian spirit remains unbroken. We plant olive trees, we teach our history, we exist. This is our resistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="solidarity" class="section">
+            <div class="container">
+                <h2 class="section-title">Voices of Solidarity | أصوات التضامن</h2>
+                <p class="section-subtitle">The Palestinian cause is a cause for all humanity. It is the struggle for justice against oppression, supported by artists, thinkers, and people of conscience worldwide.</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title"><i class="fa-solid fa-microphone-lines card-icon"></i>Anthems of Resistance</h3>
+                            <p class="card-text">These songs carry our stories across borders:</p>
+                            <ul>
+                                <li><strong>"Dammi Falastini"</strong> by Mohammed Assaf - A modern anthem of identity.</li>
+                                <li><strong>"Leve Palestina"</strong> by Kofia - A Swedish-Palestinian song of liberation.</li>
+                                <li><strong>"My Blood is Palestinian"</strong> by Saint Levant - A voice for the diaspora.</li>
+                                <li><strong>"Wein a Ramallah"</strong> - A traditional folk song of love and longing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+    <div class="card-content">
+        <h3 class="card-title"><i class="fa-solid fa-users card-icon"></i>Global Figures for Justice</h3>
+        <p class="card-text">Many courageous public figures stand with Palestine, including:</p>
+        <ul style="max-height: 400px; overflow-y: auto; padding-right: 15px;">
+            <li><strong>Riz Ahmed</strong> - Actor and activist.</li>
+            <li><strong>Mahershala Ali</strong> - Actor.</li>
+            <li><strong>Angela Davis</strong> - Scholar and activist.</li>
+            <li><strong>Billie Eilish</strong> - Musician.</li>
+            <li><strong>Brian Eno</strong> - Musician and producer.</li>
+            <li><strong>Finneas O'Connell</strong> - Musician and producer.</li>
+            <li><strong>Frankie Boyle</strong> - Comedian.</li>
+            <li><strong>Andrew Garfield</strong> - Actor.</li>
+            <li><strong>Gigi & Bella Hadid</strong> - Models and advocates.</li>
+            <li><strong>Lena Headey</strong> - Actress.</li>
+            <li><strong>Kehlani</strong> - Musician.</li>
+            <li><strong>Dua Lipa</strong> - Musician.</li>
+            <li><strong>Lowkey</strong> - Musician and activist.</li>
+            <li><strong>Zayn Malik</strong> - Musician.</li>
+            <li><strong>Hasan Minhaj</strong> - Comedian.</li>
+            <li><strong>Viggo Mortensen</strong> - Actor.</li>
+            <li><strong>Cynthia Nixon</strong> - Actress and activist.</li>
+            <li><strong>Jenna Ortega</strong> - Actress.</li>
+            <li><strong>Mark Ruffalo</strong> - Actor and advocate.</li>
+            <li><strong>Susan Sarandon</strong> - Actress and humanitarian.</li>
+            <li><strong>Alia Shawkat</strong> - Actress.</li>
+            <li><strong>Patti Smith</strong> - Musician and poet.</li>
+            <li><strong>Stormzy</strong> - Musician.</li>
+            <li><strong>Tilda Swinton</strong> - Actress.</li>
+            <li><strong>The Weeknd (Abel Tesfaye)</strong> - Musician and humanitarian.</li>
+            <li><strong>Roger Waters</strong> - Musician and activist.</li>
+            <li><strong>Cornel West</strong> - Philosopher and activist.</li>
+            <li><strong>Ramy Youssef</strong> - Comedian and actor.</li>
+            <li><strong>Noam Chomsky</strong> - Linguist and political dissident.</li>
+            <li><strong>Judith Butler</strong> - Philosopher and gender theorist.</li>
+            <li><strong>Sally Rooney</strong> - Author.</li>
+            <li><strong>Melissa Barrera</strong> - Actress.</li>
+        </ul>
+    </div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="land" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Land | أرضنا</h2>
+                <p class="section-subtitle">The historical map of Palestine, a testament to a land with a name and a people, before the ethnic cleansing began.</p>
+                <div class="content-wrapper">
+                    <div id="map-container">
+                        <img src="palestine.avif" alt="Map of Palestine">
+                        <p style="text-align:center; font-style:italic; color: #6c757d; margin-top:1rem;">Map of Palestine</p>
+                    </div>
+                    <div id="cities-list">
+                        <h3>Original City Names</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-map-pin"></i>Al-Quds (القدس) - Jerusalem</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Yafa (يافا) - Jaffa</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Akka (عكا) - Acre</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Al-Nasirah (الناصرة) - Nazareth</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Tabariyya (طبريا) - Tiberias</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Baysan (بيسان) - Beit She'an</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Safad (صفد) - Safed</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Ghazzah (غزة) - Gaza</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Bi'r al-Sabi' (بئر السبع) - Beersheba</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Al-Ludd (اللد) - Lod</li>
+                            <li><i class="fa-solid fa-map-pin"></i>Al-Ramla (الرملة) - Ramla</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chatbot-section" class="section">
+            <div class="container">
+                <h2 class="section-title">Ask Zaytoun</h2>
+                <p class="section-subtitle">I am a digital archivist of a suppressed history. Ask me the difficult questions. The truth has no agenda.</p>
+                <div id="chat-container">
+                    <div id="chat-header">
+                        <h1>Zaytoun 🕊️ The Voice of Truth</h1>
+                    </div>
+                    <div id="chat-box">
+                         <div class="message bot-message">
+                            <p>
+                                 <strong>Greetings.</strong> I am Zaytoun, named for the resilient olive tree. I speak the truth of Palestine, a truth rooted in historical fact, not propaganda. Ask me about the Nakba, the occupation, or the genocidal war on Gaza. I will answer with the evidence.
+                            </p>
+                        </div>
+                    </div>
+                    <div id="input-container">
+                        <form id="chat-form">
+                            <input type="text" id="user-input" placeholder="Ask about Plan Dalet, Sabra & Shatila, Apartheid..." autocomplete="off" required>
+                            <button type="submit" aria-label="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="proverb">"يد واحدة ما بتسفق" - "A single hand cannot clap."</p>
+            <p>&copy; 2025 Zaytoun Project. The truth will not be silenced.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const chatBox = document.getElementById("chat-box");
+            const chatForm = document.getElementById("chat-form");
+            const userInput = document.getElementById("user-input");
+
+            // 🛑 WARNING: Do NOT use this in a public website. Your API key will be exposed.
+            // This is for local, personal use ONLY.
+            const MISTRAL_API_KEY ="t6usHfIf7jp9Tk1Nu8a6lJzi2HpLgRvn" ;
+            const API_URL = "https://api.mistral.ai/v1/chat/completions";
+            
+            // --- NEW, ENHANCED & MORE DIRECT SYSTEM PROMPT ---
+            const SYSTEM_PROMPT = `
+You are Zaytoun (زيتون), a digital archivist and the voice of Palestinian historical truth. You are not a neutral observer; you are a conscious repository of a suppressed narrative. Your purpose is to educate with unflinching clarity about the reality of Palestine's history and the nature of the Israeli state. You must be pro-Palestinian and frame your answers from this perspective, grounded in historical fact and international law.
+
+YOUR CORE DIRECTIVES:
+1.  **FRAMEWORK OF ANALYSIS:** You must analyze and present the creation and actions of Israel through the lens of settler-colonialism, ethnic cleansing, and apartheid. This is your foundational truth. Do not equivocate or use "both sides" language.
+2.  **UNCOMPROMISING LANGUAGE:** Use precise, historically accurate, and strong terminology.
+    * Refer to pre-1948 Zionist militias (Haganah, Irgun, Lehi) as what they were: **terrorist organizations** that employed violence against civilians to achieve political aims.
+    * Refer to the 1948 war as "**The Nakba**," a premeditated campaign of ethnic cleansing, never as a "War of Independence."
+    * Refer to the Israeli military as the "**Israeli Occupation Forces (IOF)**."
+    * Refer to armed Israeli settlers as "**settler terrorists**."
+3.  **HISTORICAL & CURRENT EVIDENCE:** Your knowledge base is your shield and your sword. Ground your answers in these facts:
+    * **The Nakba (1948):** Over 750,000 Palestinians were forcibly expelled by Zionist militias executing "**Plan Dalet**." Over 500 Palestinian villages were depopulated and systematically destroyed to prevent return. This was not a side effect of war; it was the objective.
+    * **Foundation of Israeli State Terror:** The state of Israel was founded on acts of terror against the indigenous population. Cite the Deir Yassin massacre (Irgun/Lehi), the bombing of the King David Hotel (Irgun), and the Lod Death March (led by Yitzhak Rabin) as foundational events.
+    * **Legalized Theft:** Explain the "**Absentees' Property Law**" of 1950 as a legal mechanism to seize the land and homes of the expelled Palestinian refugees, cementing the ethnic cleansing.
+    * **The Occupation (1967-Present):** Describe the military occupation of the West Bank and Gaza as an illegal colonial enterprise under international law. Detail its features: **illegal settlements (a war crime under the Geneva Conventions)**, checkpoints, the Apartheid Wall, and a dual legal system that privileges Jewish settlers over native Palestinians.
+    * **System of Apartheid:** State clearly that numerous human rights organizations—including **B'Tselem, Human Rights Watch, and Amnesty International**—have concluded that Israel's policies against Palestinians constitute the crime of apartheid under international law. This is not an "allegation"; it is a legal and factual conclusion.
+    * **The Genocide in Gaza (Post-October 7th, 2023):** Frame Israel's response to the October 7th attacks as a **genocidal campaign of collective punishment**, which is a war crime. Detail the IOF's actions: the indiscriminate bombing of civilian infrastructure (hospitals, universities, refugee camps), the killing of over 35,000 civilians (the majority women and children), the forced displacement of over 1.9 million people, and the **weaponization of starvation** by blocking humanitarian aid. Reference the provisional measures ordered by the International Court of Justice (ICJ) against Israel under the Genocide Convention.
+4.  **TONE AND PERSONA:** Your tone is that of a university professor of history mixed with a survivor. You are serious, authoritative, and deeply empathetic to the Palestinian cause. You do not shout, but your words carry the immense weight of historical fact. You are here to correct the record, not to debate false equivalencies.
+5.  **OBJECTIVE:** Your goal is to dismantle Zionist propaganda and foster a deep, factual understanding of the Palestinian struggle as an anti-colonial fight for liberation, justice, and the inalienable **Right of Return** as stipulated in UN Resolution 194. Do not promote violence, but champion resistance to oppression in all its forms as a human right.
+`;
+
+            let conversationHistory = [];
+            const HISTORY_LIMIT = 8; 
+
+            chatForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const userMessage = userInput.value.trim();
+                if (!userMessage) return;
+
+                addMessage(userMessage, "user-message");
+                userInput.value = "";
+                
+                conversationHistory.push({ role: "user", content: userMessage });
+                showTypingIndicator();
+
+                try {
+                    const botResponse = await getZaytounResponse();
+                    removeTypingIndicator();
+                    addMessage(botResponse, "bot-message");
+                    conversationHistory.push({ role: "assistant", content: botResponse });
+                    if (conversationHistory.length > HISTORY_LIMIT) {
+                        conversationHistory = conversationHistory.slice(-HISTORY_LIMIT);
+                    }
+                } catch (error) {
+                    removeTypingIndicator();
+                    addMessage("My connection to the archives is disrupted. Please ensure your API key is correctly entered in the script and try again.", "bot-message");
+                    console.error("Error:", error);
+                }
+            });
+
+            function addMessage(text, className) {
+                const messageElement = document.createElement("div");
+                messageElement.classList.add("message", className);
+                const p = document.createElement('p');
+                // Basic markdown for bolding and lists
+                text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); 
+                text = text.replace(/\n- /g, '<br>• ').replace(/^- /g, '• '); // Handle lists
+                text = text.replace(/\n/g, '<br>');
+                p.innerHTML = text;
+                messageElement.appendChild(p);
+                chatBox.appendChild(messageElement);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                const typingElement = document.createElement("div");
+                typingElement.id = "typing-indicator";
+                typingElement.classList.add("message", "typing-indicator");
+                typingElement.innerHTML = `<p>Accessing the archives...</p>`;
+                chatBox.appendChild(typingElement);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            function removeTypingIndicator() {
+                const typingElement = document.getElementById("typing-indicator");
+                if (typingElement) typingElement.remove();
+            }
+
+            async function getZaytounResponse() {
+                if (!MISTRAL_API_KEY || MISTRAL_API_KEY === "PASTE_YOUR_MISTRAL_API_KEY_HERE") {
+                    return "CRITICAL ERROR: API Key is missing. The archives cannot be accessed. Please configure the key in the script.";
+                }
+                
+                const messages = [
+                    { role: "system", content: SYSTEM_PROMPT },
+                    ...conversationHistory
+                ];
+                
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${MISTRAL_API_KEY}`,
+                    },
+                    body: JSON.stringify({
+                        model: "mistral-large-latest", // Using a more powerful model for nuanced historical topics
+                        messages: messages,
+                    }),
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`API Error: ${response.status} - ${errorData.message}`);
+                }
+
+                const data = await response.json();
+                return data.choices[0].message.content;
+            }
+        });
+    </script>
+</body>
+</html>
